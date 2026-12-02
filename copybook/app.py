@@ -154,7 +154,7 @@ class App:
         welcome = QLabel()
         welcome.setObjectName('emptyWorkspace')
         welcome.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        welcome.setPixmap(copybook_mark(152, device_scale=welcome.devicePixelRatioF()))
+        welcome.setPixmap(copybook_mark(208, device_scale=welcome.devicePixelRatioF()))
         self.workspace_stack.addWidget(welcome)
         work_panel = framed_panel(self.tabs, 'workPanel')
         surround = QWidget()

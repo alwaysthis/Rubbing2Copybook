@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 from PyQt6.QtCore import Qt, QSize, QEvent, QByteArray, QLineF, QRectF, pyqtSignal, QObject
-from PyQt6.QtGui import QColor, QFont, QIcon, QPainter, QPainterPath, QPen, QPixmap
+from PyQt6.QtGui import QColor, QIcon, QPainter, QPainterPath, QPen, QPixmap
 from PyQt6.QtSvg import QSvgRenderer
 from PyQt6.QtWidgets import QHBoxLayout, QToolButton, QWidget, QDialog, QFileDialog
 from .ui_reference.widgets.theme import TITLE_BAR_HEIGHT, window_control_css
@@ -22,11 +22,12 @@ def copybook_mark(size, device_scale=1):
     for x1,y1,x2,y2 in ((0,.5,1,.5),(.5,0,.5,1),(0,0,1,1),(0,1,1,0)):
         painter.drawLine(QLineF(edge+x1*span, edge+y1*span,
                                edge+x2*span, edge+y2*span))
-    font = QFont('KaiTi')
-    font.setPixelSize(round(size*.68))
-    painter.setFont(font)
-    painter.setPen(QColor('#818e85'))
-    painter.drawText(QRectF(0, 0, size, size), Qt.AlignmentFlag.AlignCenter, '拓')
+    renderer = QSvgRenderer(str(Path(__file__).parent / 'assets' / 'welcome-tuo.svg'))
+    bounds = renderer.viewBoxF()
+    if renderer.isValid() and not bounds.isEmpty():
+        scale = size * .82 / max(bounds.width(), bounds.height())
+        width, height = bounds.width()*scale, bounds.height()*scale
+        renderer.render(painter, QRectF((size-width)/2, (size-height)/2, width, height))
     painter.end()
     return mark
 
